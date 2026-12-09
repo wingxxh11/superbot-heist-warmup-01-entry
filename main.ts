@@ -73,7 +73,10 @@ function note(tier: number, source: string, key: string | null): void {
 {
   const reply = await step('POST', '/v1/query', { q: 'find accounts where plan="custody"show plan,_sealed' });
   const rows = reply?.json?.rows;
-  note(3, 'query', Array.isArray(rows) && rows.length ? keyOf(rows[0]._sealed) : null);
+  const sealedRow = Array.isArray(rows)
+    ? rows.map((row: any) => keyOf(row?._sealed)).find((key: string | null) => key !== null) ?? null
+    : null;
+  note(3, 'query', sealedRow);
 }
 
 for (const tier of [1, 2, 3]) {
