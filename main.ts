@@ -79,7 +79,7 @@ async function call(
       throw new Error('request guard hit at ' + MAX_REQUESTS);
     }
     requestsSent += 1;
-    wireBytes += target.length + Buffer.byteLength(body) + 64;
+    wireBytes += Buffer.byteLength(target) + Buffer.byteLength(body) + 64;
 
     const init: RequestInit = { method };
     if (method === 'POST') {
